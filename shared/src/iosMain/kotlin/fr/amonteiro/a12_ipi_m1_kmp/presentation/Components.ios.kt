@@ -1,0 +1,30 @@
+package fr.amonteiro.a12_ipi_m1_kmp.presentation
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import fr.amonteiro.a12_ipi_m1_kmp.domain.Weather
+import fr.amonteiro.a12_ipi_m1_kmp.presentation.screens.PictureRowItem
+
+
+@Composable
+actual fun WeatherGallery(
+    modifier: Modifier,
+    list: List<Weather>,
+    onPictureClick: (Weather) -> Unit
+) {
+    LazyRow(
+        modifier = modifier,
+
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        items(list.size) {
+            PictureRowItem(
+                data = list[it],
+                onItemClick = onPictureClick
+            )
+        }
+    }
+}

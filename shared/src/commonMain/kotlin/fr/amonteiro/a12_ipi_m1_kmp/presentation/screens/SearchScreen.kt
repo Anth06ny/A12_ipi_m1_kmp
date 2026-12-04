@@ -50,6 +50,7 @@ import coil3.compose.AsyncImage
 import fr.amonteiro.a12_ipi_m1_kmp.data.fake.WeatherFakeDataSource
 import fr.amonteiro.a12_ipi_m1_kmp.domain.Weather
 import fr.amonteiro.a12_ipi_m1_kmp.presentation.MainViewModel
+import fr.amonteiro.a12_ipi_m1_kmp.presentation.WeatherGallery
 import fr.amonteiro.a12_ipi_m1_kmp.presentation.ui.theme.AppTheme
 import org.jetbrains.compose.resources.painterResource
 
@@ -153,19 +154,8 @@ fun SearchScreenContent(
             CircularProgressIndicator()
         }
 
-        LazyColumn(
-            modifier = Modifier.weight(1f),
+        WeatherGallery( modifier = Modifier.weight(1f), list = filterList, onItemClick)
 
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(filterList.size) {
-                PictureRowItem(
-                    data = filterList[it],
-                    onItemClick = onItemClick
-
-                )
-            }
-        }
 
         Row {
 

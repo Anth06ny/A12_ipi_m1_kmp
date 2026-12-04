@@ -1,5 +1,6 @@
 package fr.amonteiro.a12_ipi_m1_kmp.data.remote
 
+import fr.amonteiro.a12_ipi_m1_kmp.BuildConfig
 import fr.amonteiro.a12_ipi_m1_kmp.domain.Weather
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -26,8 +27,10 @@ suspend fun main() {
 
 object WeatherApiDataSource {
 
+    //Mettre dans le local.properties
+    //weather.api.key=b80967f0a6bd10d23e44848547b26550
     private const val API_URL =
-        "https://api.openweathermap.org/data/2.5/find?appid=b80967f0a6bd10d23e44848547b26550&units=metric&lang=fr"
+        "https://api.openweathermap.org/data/2.5/find?appid=${BuildConfig.WEATHER_API_KEY}&units=metric&lang=fr"
 
     //Création et réglage du client
     private val client = HttpClient {
